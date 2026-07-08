@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: PAYMENT-SERVICE
+
+  datasource:
+    url: ${PAYMENT_DB_URL}
+    username: ${PAYMENT_DB_USERNAME}
+    password: ${PAYMENT_DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+server:
+  port: ${PORT:8085}
+
+jwt:
+  secret_key: ${JWT_SECRET}
+
+stripe:
+  secret:
+    key: ${STRIPE_SECRET_KEY}
+  public:
+    key: ${STRIPE_PUBLIC_KEY}
+  webhook:
+    secret: ${STRIPE_WEBHOOK_SECRET}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_SERVER_URL}

@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: DOCTOR-SERVICE
+
+  datasource:
+    url: ${DOCTOR_DB_URL}
+    username: ${DOCTOR_DB_USERNAME}
+    password: ${DOCTOR_DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+server:
+  port: ${PORT:8081}
+
+jwt:
+  secret_key: ${JWT_SECRET}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_SERVER_URL}
